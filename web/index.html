@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldwork · Demand forecasting</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="page line">
+  <img width="31" height="31" src="/mark.svg" alt=""><strong>Fieldwork</strong>
+  <button id="source" class="end"><svg viewBox="0 0 20 20"><ellipse cx="10" cy="5" rx="7" ry="3"/><path d="M3 5v10a7 3 0 0 0 14 0V5M3 10a7 3 0 0 0 14 0"/></svg> Dataset</button>
+  <button id="export" disabled><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg> Export run</button>
+</div></header>
+<main class="page">
+  <div class="line intro">
+    <div><h1>Bike demand</h1><p>Capital Bikeshare <span> / </span> Washington, DC <span> / </span> 2011–2012</p></div>
+    <form class="line end">
+      <label>Lead time<select id="lead"><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option></select></label>
+      <label>Minimize<select id="objective"><option value="mae">MAE</option><option value="rmse">RMSE</option></select></label>
+      <button id="run" class="primary"><svg viewBox="0 0 20 20"><path d="M17 10a7 7 0 1 1-2-5l2 2M17 2v5h-5"/></svg> Run study</button>
+    </form>
+  </div>
+  <div id="status" role="status">Training models on this computer…</div>
+  <p id="error" role="alert" hidden></p>
+  <div id="result" hidden>
+    <section class="case" aria-label="Forecast investigation">
+      <canvas id="sky" width="2250" height="900" aria-hidden="true"></canvas>
+      <div class="scene">
+        <div class="observation">
+          <div class="folio"><span id="ordinal"></span><span id="issue"></span></div>
+          <h2 id="when"></h2>
+          <div id="actual"></div>
+          <div id="variance"></div>
+          <div id="riders"></div>
+        </div>
+        <div class="lens">
+          <div class="switch">
+            <button id="window" aria-pressed="true">15 days</button>
+            <button id="fitted" aria-pressed="false">Ridge drivers</button>
+            <button id="candidates" aria-pressed="false">All models</button>
+          </div>
+          <div id="evidence"></div>
+        </div>
+      </div>
+      <div class="reel">
+        <button id="backDay" aria-label="Previous date">‹</button>
+        <div id="film"></div>
+        <button id="nextDay" aria-label="Next date">›</button>
+      </div>
+    </section>
+    <div class="line sectionHead"><h2>Forecast comparison</h2><span id="stamp" class="end"></span></div>
+    <div class="panel">
+      <section class="report">
+        <div class="line focusbar"><div class="switch">
+          <button id="layers" aria-pressed="true">Model terrain</button><button id="daily" aria-pressed="false">Daily chart</button>
+        </div></div>
+        <div id="descriptor" class="line"><span id="scale"></span><div id="legend" class="legend line" hidden><span>Actual</span><span id="forecastLabel"></span><span id="band">Error band</span></div></div>
+        <div id="plot"></div>
+        <div class="line scrub">
+          <button id="play" aria-label="Play forecast replay" title="Play forecast replay"><svg viewBox="0 0 20 20"><path d="M6 3v14l11-7Z"/></svg></button>
+          <input type="range" min="0" max="89" id="cursor" aria-label="Inspect forecast date">
+          <span id="counter"></span><button id="worst">Largest miss</button>
+        </div>
+        <div class="matrix"><div class="line"><h2>Forecast error</h2><div class="line key end">Under <i></i> Over</div></div><div id="strips"></div></div>
+      </section>
+      <aside>
+
+        <div id="day"></div>
+        <button id="ledger">All 90 forecasts <svg viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></button>
+      </aside>
+    </div>
+    <div id="headline"></div>
+    <div class="line tabbar">
+      <nav class="line" aria-label="Study details">
+        <button id="models" aria-pressed="true">Model selection</button><button id="errors" aria-pressed="false">Diagnostics</button><button id="method" aria-pressed="false">Run log</button>
+      </nav>
+      <span id="runtime" class="end"></span>
+    </div>
+    <div id="detail"></div>
+    <footer><a href="https://archive.ics.uci.edu/dataset/275/bike-sharing-dataset" target="_blank" rel="noreferrer">UCI Bike Sharing</a> · H. Fanaee-T (2013) · CC BY 4.0 · Historical experiment</footer>
+  </div>
+</main>
+<dialog id="sheet" aria-labelledby="dialogTitle"><div class="line"><h2 id="dialogTitle"></h2><button id="close" class="end">Close</button></div><div id="sheetContent"></div></dialog>
+</body>
+</html>
